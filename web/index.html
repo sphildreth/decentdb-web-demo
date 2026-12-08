@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DecentDB Studio — Northstar Supply</title>
+  <meta name="description" content="A live commerce analytics studio powered by the DecentDB embedded SQL engine." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c6f24e'/%3E%3Cpath d='M18 15h15c11 0 18 7 18 17s-7 17-18 17H18V15Zm13 9h-2v16h2c6 0 9-3 9-8s-3-8-9-8Z' fill='%23090d0a'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="DecentDB Studio home">
+        <span class="brand-mark">D</span>
+        <span class="brand-type"><strong>DecentDB</strong><small>STUDIO</small></span>
+      </a>
+
+      <div class="sidebar-label">Workspace</div>
+      <nav class="nav" aria-label="Primary">
+        <button class="nav-item active" data-view="overview">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6v-9h-6v9Zm0-16v5h6V4h-6Z"/></svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-view="query">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v3H4V5Zm0 5.5h10v3H4v-3ZM4 16h16v3H4v-3Z"/></svg>
+          <span>Query Lab</span>
+          <span class="nav-tag">SQL</span>
+        </button>
+        <button class="nav-item" data-view="performance">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9h3v10H4Zm6.5 0V4h3v15h-3ZM17 19v-7h3v7h-3Z"/></svg>
+          <span>Performance</span>
+        </button>
+        <button class="nav-item" data-view="database">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3Zm8 6.8V13c0 1.7-3.6 3-8 3s-8-1.3-8-3V9.8c1.7 1.3 4.7 2 8 2s6.3-.7 8-2Zm0 6V19c0 1.7-3.6 3-8 3s-8-1.3-8-3v-3.2c1.7 1.3 4.7 2 8 2s6.3-.7 8-2Z"/></svg>
+          <span>Database</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-status">
+        <div class="status-line"><span class="live-dot" id="sidebar-dot"></span><span id="sidebar-status">Connecting…</span></div>
+        <p id="sidebar-engine">DecentDB · embedded</p>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="https://crates.io/crates/decentdb" target="_blank" rel="noreferrer">crates.io <span>↗</span></a>
+        <a href="https://docs.rs/decentdb" target="_blank" rel="noreferrer">API docs <span>↗</span></a>
+        <span class="sidebar-version">v0.1 · local-first</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="crumb" id="crumb">Workspace <i>/</i> Overview</span>
+        </div>
+        <div class="topbar-right">
+          <span class="engine-pill"><span class="live-dot"></span> WAL FULL</span>
+          <button class="btn btn-primary btn-sm" id="simulate-btn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13l0-8Z"/></svg>
+            Simulate order
+          </button>
+          <button class="icon-btn" id="refresh-btn" type="button" title="Refresh current view" aria-label="Refresh current view">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 6.4A8 8 0 1 0 20 12h-2a6 6 0 1 1-1.8-4.3L13 11h7V4l-2.4 2.4Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- OVERVIEW -->
+        <section class="view active" id="view-overview">
+          <div class="hero">
+            <div class="hero-copy">
+              <p class="eyebrow"><span class="eyebrow-rule"></span> Northstar Supply Co. / live commerce</p>
+              <h1>Every answer,<br /><span class="hero-accent">inside one file.</span></h1>
+              <p class="lede">A 397,000-row commerce dataset running on DecentDB's embedded SQL engine. Joins, full-text search, JSON, and durable writes — with no database server to operate.</p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" data-jump="query" type="button">Explore the queries <span class="arrow">→</span></button>
+                <button class="btn btn-ghost" data-jump="performance" type="button">See performance</button>
+              </div>
+              <div class="hero-meta">
+                <div><span>ENGINE</span><strong id="hero-version">3.0.0</strong></div>
+                <div><span>ON DISK</span><strong id="hero-file">—</strong></div>
+                <div><span>DURABILITY</span><strong>fsync / commit</strong></div>
+              </div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+              <div class="orbit orbit-1"></div>
+              <div class="orbit orbit-2"></div>
+              <div class="db-card">
+                <div class="db-card-head">
+                  <span class="db-icon">D</span>
+                  <div class="db-file"><span>studio.ddb</span><small>embedded database</small></div>
+                  <span class="live-chip"><span class="live-dot"></span>LIVE</span>
+                </div>
+                <div class="db-card-stats">
+                  <div><span>rows</span><strong id="hero-rows">—</strong></div>
+                  <div><span>tables</span><strong id="hero-tables">—</strong></div>
+                  <div><span>indexes</span><strong id="hero-indexes">—</strong></div>
+                </div>
+                <div class="db-card-bars" id="hero-bars">
+                  <i style="--h:38%"></i><i style="--h:55%"></i><i style="--h:47%"></i><i style="--h:72%"></i><i style="--h:61%"></i><i style="--h:84%"></i><i style="--h:77%"></i><i style="--h:96%"></i><i style="--h:88%"></i><i style="--h:100%"></i><i style="--h:91%"></i><i style="--h:78%"></i>
+                </div>
+                <div class="db-card-foot"><span>WAL</span><code id="hero-wal">—</code><span>PAGE</span><code>4 KiB</code></div>
+              </div>
+              <div class="float-chip chip-a">snapshot isolation</div>
+              <div class="float-chip chip-b">1 writer · N readers</div>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="kpi-grid">
+            <div class="kpi-card skeleton-card"></div><div class="kpi-card skeleton-card"></div><div class="kpi-card skeleton-card"></div><div class="kpi-card skeleton-card"></div>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel col-8">
+              <div class="panel-head">
+                <div><span class="kicker">Revenue</span><h2>Monthly pulse</h2></div>
+                <span class="panel-note" id="revenue-note">Completed orders · full months</span>
+              </div>
+              <div class="chart-lg" id="revenue-chart"><div class="chart-skeleton skeleton"></div></div>
+            </section>
+            <section class="panel col-4">
+              <div class="panel-head">
+                <div><span class="kicker">Catalog</span><h2>Category revenue</h2></div>
+                <span class="panel-note">All line items</span>
+              </div>
+              <div class="category-list" id="category-bars"><div class="skeleton skeleton-row"></div><div class="skeleton skeleton-row"></div><div class="skeleton skeleton-row"></div></div>
+            </section>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel col-7">
+              <div class="panel-head">
+                <div><span class="kicker">Ledger</span><h2>Recent orders</h2></div>
+                <span class="panel-note" id="recent-note">Newest checks</span>
+              </div>
+              <div class="table-wrap compact" id="recent-orders"><div class="skeleton skeleton-row"></div><div class="skeleton skeleton-row"></div><div class="skeleton skeleton-row"></div></div>
+            </section>
+            <section class="panel col-5">
+              <div class="panel-head">
+                <div><span class="kicker">Runtime</span><h2>Engine room</h2></div>
+                <span class="live-chip"><span class="live-dot"></span>RUNNING</span>
+              </div>
+              <dl class="fact-list" id="engine-facts"><div class="skeleton skeleton-row"></div><div class="skeleton skeleton-row"></div></dl>
+              <div class="mix-block">
+                <div class="mix-head"><span>Order mix</span><span id="mix-total">—</span></div>
+                <div class="mix-bar" id="status-mix"></div>
+                <div class="mix-legend" id="status-legend"></div>
+              </div>
+              <button class="btn btn-ghost btn-sm full" id="checkpoint-btn" type="button">Checkpoint WAL <span class="mono" id="checkpoint-state">manual</span></button>
+            </section>
+          </div>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div><span class="kicker">Live writes</span><h2>Transaction feed</h2></div>
+              <button class="btn btn-ghost btn-sm" id="simulate-btn-2" type="button">Simulate an order</button>
+            </div>
+            <div class="activity-feed" id="activity-feed">
+              <div class="empty-inline">No live writes yet. Simulate an order to watch a durable transaction commit against the file.</div>
+            </div>
+          </section>
+
+          <section class="panel dark-note">
+            <div class="note-mark">D</div>
+            <div>
+              <span class="kicker">Why this demo</span>
+              <h2>SQLite ergonomics. Postgres-shaped SQL. Zero servers.</h2>
+              <p>DecentDB embeds the storage engine and planner in the application process. This studio opens two native handles — one writer and one reader — so queries keep serving snapshots while a transaction commits. Every chart and table on this page is the result of a real SQL query against <code>data/studio.ddb</code>.</p>
+            </div>
+            <button class="btn btn-ghost" data-jump="database" type="button">Inspect the schema <span class="arrow">→</span></button>
+          </section>
+        </section>
+
+        <!-- QUERY LAB -->
+        <section class="view" id="view-query">
+          <div class="view-head">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-rule"></span> Query Lab</p>
+              <h1>Ask the file.</h1>
+              <p class="lede">A read-only SQL surface over the live database. Pick a query or write your own, then inspect the rows, the timing, and the plan.</p>
+            </div>
+            <div class="view-head-stat"><span>QUERY ENGINE</span><strong>DecentDB 3.0</strong><small>snapshot reads</small></div>
+          </div>
+
+          <div class="lab-grid">
+            <aside class="panel examples-panel">
+              <div class="panel-head"><div><span class="kicker">Gallery</span><h2>Ten useful queries</h2></div><span class="panel-note" id="example-count">10</span></div>
+              <div class="example-list" id="example-list"></div>
+              <div class="lab-tip"><kbd>Ctrl</kbd><span>+</span><kbd>Enter</kbd> runs the editor. <kbd>Esc</kbd> blurs.</div>
+            </aside>
+
+            <div class="lab-work">
+              <section class="panel editor-panel">
+                <div class="editor-top">
+                  <div class="editor-tabs"><span class="editor-tab active">SQL</span><span class="editor-name" id="query-title">Monthly revenue pulse</span></div>
+                  <span class="shortcut">Ctrl ↵</span>
+                </div>
+                <textarea id="query-editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="SQL editor"></textarea>
+                <div class="editor-foot">
+                  <span class="editor-status" id="query-status">Ready</span>
+                  <div class="editor-actions">
+                    <button class="btn btn-ghost btn-sm" id="explain-btn" type="button">Explain</button>
+                    <button class="btn btn-primary btn-sm" id="run-btn" type="button"><span class="run-icon">▶</span> Run query</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="panel result-panel">
+                <div class="result-head">
+                  <div class="result-tabs" role="tablist">
+                    <button class="result-tab active" data-result-tab="table" type="button">Table</button>
+                    <button class="result-tab" data-result-tab="chart" type="button">Chart</button>
+                    <button class="result-tab" data-result-tab="plan" type="button">Plan</button>
+                  </div>
+                  <span class="result-meta" id="result-meta">Run a query to see results</span>
+                </div>
+                <div class="result-body" id="result-body">
+                  <div class="empty-state">
+                    <div class="empty-glyph">⌁</div>
+                    <h3>No result set yet</h3>
+                    <p>Choose a query from the gallery, or write SQL above.</p>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- PERFORMANCE -->
+        <section class="view" id="view-performance">
+          <div class="view-head">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-rule"></span> Performance Lab</p>
+              <h1>Measured, not mocked.</h1>
+              <p class="lede">A live benchmark against the embedded file on this machine. Reads run on the reader handle while writes go through a separate writer connection with full WAL sync.</p>
+            </div>
+            <button class="btn btn-primary" id="run-bench" type="button"><span class="run-icon">▶</span> Run live benchmark</button>
+          </div>
+
+          <div class="bench-banner" id="bench-banner">
+            <div><span class="live-dot"></span><span id="bench-status">Benchmark idle. Run the suite to collect fresh numbers.</span></div>
+            <span class="mono" id="bench-stamp">—</span>
+          </div>
+
+          <div class="bench-summary" id="bench-summary">
+            <div class="bench-card skeleton-card"></div><div class="bench-card skeleton-card"></div><div class="bench-card skeleton-card"></div>
+            <div class="bench-card skeleton-card"></div><div class="bench-card skeleton-card"></div><div class="bench-card skeleton-card"></div>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel col-7">
+              <div class="panel-head"><div><span class="kicker">Profile</span><h2>Latency landscape</h2></div><span class="panel-note">p50 · log scale</span></div>
+              <div class="bench-chart" id="bench-chart"><div class="empty-inline">Run the suite to draw the profile.</div></div>
+            </section>
+            <section class="panel col-5">
+              <div class="panel-head"><div><span class="kicker">Environment</span><h2>What was measured</h2></div></div>
+              <div class="bench-config" id="bench-config"><div class="skeleton skeleton-row"></div><div class="skeleton skeleton-row"></div></div>
+            </section>
+          </div>
+
+          <section class="panel">
+            <div class="panel-head"><div><span class="kicker">Raw results</span><h2>Every probe</h2></div><span class="panel-note" id="bench-total">—</span></div>
+            <div class="table-wrap" id="bench-table"><div class="empty-inline">No benchmark results yet.</div></div>
+          </section>
+
+          <section class="panel method-panel">
+            <div class="panel-head"><div><span class="kicker">Method</span><h2>How to read these numbers</h2></div></div>
+            <div class="method-grid">
+              <div><strong>Reads</strong><p>Point lookups use a prepared statement. The join, scan, and search probes execute directly against the reader snapshot with a warm page cache.</p></div>
+              <div><strong>Writes</strong><p>Single-row commits are autocommit transactions with <code>wal_sync_mode=full</code>. The batch probe inserts 2,000 prepared rows in one transaction.</p></div>
+              <div><strong>Concurrency</strong><p>Eight native threads are released by a barrier and run prepared point lookups on the same reader handle. Throughput includes all thread scheduling.</p></div>
+              <div><strong>Honesty</strong><p>No mocks and no result caches are used in the suite. The figures are from this exact process and will vary with hardware, cache state, and background load.</p></div>
+            </div>
+          </section>
+        </section>
+
+        <!-- DATABASE -->
+        <section class="view" id="view-database">
+          <div class="view-head">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-rule"></span> Database</p>
+              <h1>Inside the file.</h1>
+              <p class="lede">Schema, indexes, storage pages, and a live preview of every table. DecentDB keeps all of this in one durable database with an append-only WAL sidecar.</p>
+            </div>
+            <div class="view-head-stat"><span>FILE</span><strong id="db-file-size">—</strong><small id="db-file-path">data/studio.ddb</small></div>
+          </div>
+
+          <div class="db-layout">
+            <aside class="panel table-index">
+              <div class="panel-head"><div><span class="kicker">Catalog</span><h2>Tables</h2></div><span class="panel-note" id="table-count">—</span></div>
+              <div class="table-list" id="table-list"><div class="skeleton skeleton-row"></div><div class="skeleton skeleton-row"></div><div class="skeleton skeleton-row"></div></div>
+              <div class="storage-mini" id="storage-mini"></div>
+            </aside>
+            <div class="db-detail">
+              <section class="panel" id="table-detail-panel">
+                <div class="panel-head"><div><span class="kicker">Schema</span><h2 id="table-detail-title">Select a table</h2></div><span class="panel-note" id="table-detail-count">—</span></div>
+                <div id="table-detail"><div class="empty-inline">Choose a table from the catalog.</div></div>
+              </section>
+              <section class="panel">
+                <div class="panel-head"><div><span class="kicker">Preview</span><h2>First rows</h2></div><span class="panel-note" id="preview-meta">LIMIT 10</span></div>
+                <div class="table-wrap" id="table-preview"><div class="empty-inline">Choose a table from the catalog.</div></div>
+              </section>
+            </div>
+          </div>
+
+          <section class="panel storage-panel">
+            <div class="panel-head"><div><span class="kicker">Storage</span><h2>Engine &amp; file facts</h2></div><div class="panel-head-actions"><span class="panel-note">measured via storage_info()</span><button class="text-btn" id="reindex-btn" type="button">Rebuild search indexes</button></div></div>
+            <div class="storage-grid" id="storage-grid"><div class="skeleton skeleton-row"></div><div class="skeleton skeleton-row"></div></div>
+          </section>
+        </section>
+      </div>
+
+      <footer class="footer">
+        <span>Built with Rust, Axum, and DecentDB 3.0.</span>
+        <span class="footer-sep">·</span>
+        <span>All data is synthetic. No telemetry leaves this process.</span>
+        <a href="https://github.com/sphildreth/decentdb" target="_blank" rel="noreferrer">DecentDB on GitHub ↗</a>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast-root" id="toast-root" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
